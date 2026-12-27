@@ -17,6 +17,12 @@ npm install
 
 If you prefer installing per workspace, install inside `backend/` and `frontend/` separately.
 
+## Environment
+
+Copy `backend/.env.example` to `backend/.env` and configure `MONGODB_URI`, `JWT_SECRET`, `AUTHORITY_INVITE_CODE`, and the Cloudinary values if image uploads are enabled. Generate a strong JWT secret (for example, with `openssl rand -hex 32`). Keep `.env` files private and never commit them.
+
+Authority registration requires the server-side `AUTHORITY_INVITE_CODE`; share it only with authorized staff.
+
 ## Run
 
 Start both apps together:
@@ -42,7 +48,7 @@ POST /api/issues
 Sample request:
 
 ```bash
-curl -X POST http://localhost:4000/api/issues \
+curl -X POST http://localhost:5000/api/issues \
 	-H "Content-Type: application/json" \
 	-d '{
 		"title": "Pothole on main road",

@@ -24,9 +24,21 @@ const toAuthorityPayload = (user: {
 
 export class AuthService {
   async registerAuthority(input: RegisterAuthorityInput): Promise<{ message: string }> {
+    if (!input || typeof input !== "object") {
+      throw new AppError("name, email, password and invite code are required", 400);
+    }
+
+    if ([input.name, input.email, input.password, input.inviteCode].some((value) => typeof value !== "string")) {
+      throw new AppError("name, email, password and invite code are required", 400);
+    }
+
+    if (input.inviteCode !== env.authorityInviteCode) {
+      throw new AppError("Invalid invite code", 403);
+    }
+
     const name = input.name.trim();
     const email = input.email.toLowerCase().trim();
-    const password = input.password.trim();
+    const password = input.password;
 
     if (name.length < 2) {
       throw new AppError("name must be at least 2 characters", 400);
@@ -36,8 +48,8 @@ export class AuthService {
       throw new AppError("valid email is required", 400);
     }
 
-    if (password.length < 6) {
-      throw new AppError("password must be at least 6 characters", 400);
+    if (password.length < 8) {
+      throw new AppError("password must be at least 8 characters", 400);
     }
 
     const existing = await authRepository.findByEmail(email);
@@ -61,6 +73,10 @@ export class AuthService {
   }
 
   async loginAuthority(input: LoginAuthorityInput): Promise<AuthResponse> {
+    if (!input || typeof input !== "object" || typeof input.email !== "string" || typeof input.password !== "string") {
+      throw new AppError("Invalid email or password", 401);
+    }
+
     const email = input.email.toLowerCase().trim();
     const password = input.password;
 

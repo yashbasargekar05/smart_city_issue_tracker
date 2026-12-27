@@ -1,4 +1,5 @@
 export interface RegisterAuthorityInput {
+  inviteCode: string;
   name: string;
   email: string;
   password: string;

@@ -10,7 +10,8 @@ export function AuthorityRegisterPage() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    inviteCode: ""
   });
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
@@ -74,6 +75,18 @@ export function AuthorityRegisterPage() {
               value={formState.password}
               onChange={(event) => setFormState((current) => ({ ...current, password: event.target.value }))}
               placeholder={t("auth.passwordPlaceholder")}
+              required
+            />
+          </div>
+
+          <div className="field-group">
+            <label htmlFor="authority-invite-code">Invite code</label>
+            <input
+              id="authority-invite-code"
+              type="password"
+              autoComplete="off"
+              value={formState.inviteCode}
+              onChange={(event) => setFormState((current) => ({ ...current, inviteCode: event.target.value }))}
               required
             />
           </div>

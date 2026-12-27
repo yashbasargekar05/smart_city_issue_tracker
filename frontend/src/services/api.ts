@@ -339,7 +339,7 @@ export const civicApi = {
 };
 
 export const authApi = {
-  async register(input: { name: string; email: string; password: string }): Promise<{ message: string }> {
+  async register(input: { inviteCode: string; name: string; email: string; password: string }): Promise<{ message: string }> {
     return request<{ message: string }>("/api/auth/register", {
       method: "POST",
       body: JSON.stringify(input)
