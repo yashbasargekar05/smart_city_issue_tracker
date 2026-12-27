@@ -11,7 +11,7 @@ interface AuthContextValue {
   token: string | null;
   isAuthenticated: boolean;
   login: (input: { email: string; password: string }) => Promise<void>;
-  register: (input: { name: string; email: string; password: string }) => Promise<string>;
+  register: (input: { inviteCode: string; name: string; email: string; password: string }) => Promise<string>;
   logout: () => void;
 }
 
@@ -61,6 +61,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const register = async (input: {
+    inviteCode: string;
     name: string;
     email: string;
     password: string;
