@@ -107,16 +107,31 @@ export const errorMiddleware = (
     return;
   }
 
+  // Express/body-parser errors (for example malformed JSON or oversized bodies)
+  // include a 4xx status. Preserve that status without exposing server internals.
+  const status = (err as { status?: unknown } | null)?.status;
+  if (err instanceof Error && typeof status === "number" && status >= 400 && status < 500) {
+    const message = status === 413 ? "Request body is too large" : "Invalid request";
+    if (isReferenceEndpoint) {
+      sendReferenceError(status, message);
+    } else {
+      res.status(status).json({ success: false, error: { message } });
+    }
+    return;
+  }
+
+  console.error(err);
+
   if (err instanceof Error) {
     if (isReferenceEndpoint) {
-      sendReferenceError(500, err.message);
+      sendReferenceError(500, "Internal Server Error");
       return;
     }
 
     res.status(500).json({
       success: false,
       error: {
-        message: err.message,
+        message: "Internal Server Error",
         code: "INTERNAL_ERROR"
       }
     });
